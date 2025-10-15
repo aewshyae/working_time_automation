@@ -1,12 +1,12 @@
-// CSV row from freee export
-export interface FreeeWorkloadRow {
+// CSV row from workload export
+export interface CsvWorkloadRow {
   '工数登録日': string;
   'プロジェクト': string;
   '工数実績(分)': string;
 }
 
-// PROBASE entry format
-export interface ProbaseEntry {
+// Site entry format
+export interface SiteEntry {
   date: string; // 日付: YYYY-MM-DD
   startTime: string; // 出勤: HH:mm
   endTime: string; // 退勤: HH:mm

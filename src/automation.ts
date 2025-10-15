@@ -1,7 +1,7 @@
 import { chromium, Page } from 'playwright';
-import { ProbaseEntry, Config } from './types';
+import { SiteEntry, Config } from './types';
 
-export class ProbaseAutomation {
+export class SiteAutomation {
   private page: Page | null = null;
 
   async initialize(headless: boolean = false) {
@@ -12,7 +12,7 @@ export class ProbaseAutomation {
   async login(config: Config) {
     if (!this.page) throw new Error('Page not initialized');
 
-    console.log('Opening PROBASE...');
+    console.log('Opening site...');
     await this.page.goto(config.startUrl);
 
     console.log('Logging in...');
@@ -59,7 +59,7 @@ export class ProbaseAutomation {
     console.log('Edit mode activated');
   }
 
-  async fillEntries(entries: ProbaseEntry[]) {
+  async fillEntries(entries: SiteEntry[]) {
     if (!this.page) throw new Error('Page not initialized');
 
     console.log(`Filling ${entries.length} entries...`);
@@ -69,7 +69,7 @@ export class ProbaseAutomation {
     await this.clearAllEntries();
 
     // Group entries by date (YYYYMMDD format)
-    const entriesByDate = new Map<string, ProbaseEntry[]>();
+    const entriesByDate = new Map<string, SiteEntry[]>();
     for (const entry of entries) {
       // Convert "2025年10月01日" to "20251001"
       const dateMatch = entry.date.match(/(\d{4})年(\d{1,2})月(\d{1,2})日/);
@@ -176,7 +176,7 @@ export class ProbaseAutomation {
     console.log('⚠️  NOT submitting as per requirements - please review and submit manually');
   }
 
-  private async validateTotalTime(entries: ProbaseEntry[]) {
+  private async validateTotalTime(entries: SiteEntry[]) {
     if (!this.page) throw new Error('Page not initialized');
 
     console.log('\nValidating total working time...');
@@ -197,7 +197,7 @@ export class ProbaseAutomation {
     }
 
     // Trigger calculation by focusing and pressing Tab
-    // PROBASE recalculates totals when you tab out of time inputs
+    // Site client js recalculates totals when you tab out of time inputs
     console.log('  Triggering calculation by tabbing through time fields...');
 
     // Scroll to top first to ensure first input is visible
@@ -221,15 +221,15 @@ export class ProbaseAutomation {
     await this.page.evaluate(() => window.scrollTo(0, 0));
     await this.page.waitForTimeout(2000);
 
-    // Read the calculated total from PROBASE
-    // PROBASE shows time in base 100 (decimal hours), e.g., "64.25h" means 64 hours and 15 minutes
+    // Read the calculated total from the site
+    // The site shows time in base 100 (decimal hours), e.g., "64.25h" means 64 hours and 15 minutes
     const totalContainer = this.page.locator('div:has-text("合計稼働時間")').filter({hasText: /合計稼働時間\s+[\d.]+h/}).first();
     const totalText = await totalContainer.textContent() || '';
 
-    let probaseDecimalHours = 0;
+    let siteDecimalHours = 0;
     const totalMatch = totalText.trim().match(/合計稼働時間\s+([\d.]+)h/);
     if (totalMatch) {
-      probaseDecimalHours = parseFloat(totalMatch[1]);
+      siteDecimalHours = parseFloat(totalMatch[1]);
     }
 
     // Convert expected minutes to decimal hours (base 100)
@@ -237,15 +237,15 @@ export class ProbaseAutomation {
 
     console.log(`  CSV total work time: ${expectedTotalMinutes} minutes`);
     console.log(`  Expected (decimal):  ${expectedDecimalHours.toFixed(2)}h`);
-    console.log(`  PROBASE display:     ${probaseDecimalHours}h`);
+    console.log(`  Site display:        ${siteDecimalHours}h`);
 
-    if (probaseDecimalHours === 0) {
-      console.log('  ⚠️  PROBASE total is still 0h - calculation may not have triggered yet');
+    if (siteDecimalHours === 0) {
+      console.log('  ⚠️  Site total is still 0h - calculation may not have triggered yet');
       console.log('  ⚠️  Please verify the total manually in the browser');
-    } else if (Math.abs(probaseDecimalHours - expectedDecimalHours) < 0.01) {
+    } else if (Math.abs(siteDecimalHours - expectedDecimalHours) < 0.01) {
       console.log('  ✓ Totals match!');
     } else {
-      const diffHours = probaseDecimalHours - expectedDecimalHours;
+      const diffHours = siteDecimalHours - expectedDecimalHours;
       const diffMinutes = diffHours * 60;
       console.log(`  ❌ MISMATCH: Difference of ${Math.abs(diffMinutes).toFixed(0)} minutes (${diffMinutes > 0 ? 'more' : 'less'} than expected)`);
     }

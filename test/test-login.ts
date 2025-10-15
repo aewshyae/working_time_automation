@@ -10,7 +10,7 @@ async function testLogin() {
   const page = await browser.newPage();
 
   try {
-    console.log('Navigating to PROBASE...');
+    console.log('Navigating to site...');
     await page.goto(config.startUrl);
 
     console.log('Filling login form...');

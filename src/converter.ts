@@ -1,4 +1,4 @@
-import { FreeeWorkloadRow, ProbaseEntry } from './types';
+import { CsvWorkloadRow, SiteEntry } from './types';
 
 interface DailyWorkload {
   date: string;
@@ -6,7 +6,7 @@ interface DailyWorkload {
 }
 
 // Group workloads by date and aggregate minutes by project
-function groupByDateAndProject(rows: FreeeWorkloadRow[]): DailyWorkload[] {
+function groupByDateAndProject(rows: CsvWorkloadRow[]): DailyWorkload[] {
   const dateMap = new Map<string, Map<string, number>>();
 
   for (const row of rows) {
@@ -43,10 +43,10 @@ function minutesToTime(minutes: number): string {
   return `${hours.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')}`;
 }
 
-// Convert freee CSV data to PROBASE format
-export function convertToProbaseFormat(rows: FreeeWorkloadRow[]): ProbaseEntry[] {
+// Convert CSV data to site format
+export function convertToSiteFormat(rows: CsvWorkloadRow[]): SiteEntry[] {
   const dailyWorkloads = groupByDateAndProject(rows);
-  const entries: ProbaseEntry[] = [];
+  const entries: SiteEntry[] = [];
 
   for (const daily of dailyWorkloads) {
     let currentTime = 9 * 60; // Start at 9:00 (in minutes from midnight)

@@ -1,6 +1,6 @@
-import { ProbaseAutomation } from '../src/automation';
+import { SiteAutomation } from '../src/automation';
 import { parseCsv, extractYearMonth } from '../src/csvParser';
-import { convertToProbaseFormat } from '../src/converter';
+import { convertToSiteFormat } from '../src/converter';
 import { loadConfig } from '../src/config';
 import * as path from 'path';
 
@@ -11,16 +11,16 @@ import * as path from 'path';
   const yearMonth = extractYearMonth(config.csvFilename);
   const csvPath = path.resolve(process.cwd(), config.csvFilename);
   const workloads = parseCsv(csvPath);
-  const probaseEntries = convertToProbaseFormat(workloads);
+  const siteEntries = convertToSiteFormat(workloads);
 
-  const automation = new ProbaseAutomation();
+  const automation = new SiteAutomation();
 
   try {
     await automation.initialize(false);
     await automation.login(config);
     await automation.navigateToReport(yearMonth);
     await automation.startEdit();
-    await automation.fillEntries(probaseEntries);
+    await automation.fillEntries(siteEntries);
 
     console.log('\n✓ Test completed successfully!');
     console.log('Waiting 10 seconds before closing...');

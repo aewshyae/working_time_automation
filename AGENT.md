@@ -1,6 +1,6 @@
-# PROBASE report from freee CSV
+# working time report from CSV
 
-post monthly report to PROBASE site based on CSV
+post monthly report to a site based on CSV
 
 ## general
 - when you stack(can't resolve in 3times) please ask me!
@@ -40,7 +40,7 @@ only needed columns
   - after the first line it start at `(end time - start time) + break`
 - break is 1:00 for the first line of the day and 0:00 for other lines 
 
-### PROBASE format
+### Site format
 
 each day can have many lines.
 if you need to add a line for same day you need to tap plus button on the right end on each line when you see if you hover the cursor on the line

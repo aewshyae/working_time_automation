@@ -1,8 +1,8 @@
 import { parse } from 'csv-parse/sync';
 import * as fs from 'fs';
-import { FreeeWorkloadRow } from './types';
+import { CsvWorkloadRow } from './types';
 
-export function parseCsv(filePath: string): FreeeWorkloadRow[] {
+export function parseCsv(filePath: string): CsvWorkloadRow[] {
   const fileContent = fs.readFileSync(filePath, 'utf-8');
 
   const records = parse(fileContent, {

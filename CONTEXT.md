@@ -1,7 +1,7 @@
-# Freee to PROBASE Automation - Implementation Context
+# CSV to working time input site Automation - Implementation Context
 
 ## Project Overview
-Automated tool to convert freee work time CSV exports into PROBASE monthly reports using browser automation.
+Automated tool to convert work time CSV exports into monthly reports site using browser automation.
 
 ## Status: ✅ COMPLETE & FULLY TESTED
 
@@ -14,13 +14,13 @@ Automated tool to convert freee work time CSV exports into PROBASE monthly repor
 - Location: `package.json`, `tsconfig.json`
 
 #### 2. Type Definitions ✓
-- `FreeeWorkloadRow`: CSV input format
-- `ProbaseEntry`: Output format (日付, 出勤, 退勤, 休憩, 業務内容)
+- `CsvWorkloadRow`: CSV input format
+- `SiteEntry`: Output format (日付, 出勤, 退勤, 休憩, 業務内容)
 - `Config`: Environment variables
 - Location: `src/types.ts`
 
 #### 3. CSV Parser ✓
-- Parses freee CSV with BOM handling
+- Parses CSV with BOM handling
 - Extracts: 工数登録日, プロジェクト, 工数実績(分)
 - Filename parser: extracts yyyymm (e.g., "202510")
 - Location: `src/csvParser.ts`
@@ -41,7 +41,7 @@ Automated tool to convert freee work time CSV exports into PROBASE monthly repor
 #### 6. Browser Automation ✓
 - Playwright Chromium automation
 - Flow:
-  1. Login to PROBASE
+  1. Login to site
   2. Navigate to monthly report (matches yyyymm)
   3. Click 編集 button
   4. Fill table with entries
@@ -57,7 +57,7 @@ Automated tool to convert freee work time CSV exports into PROBASE monthly repor
 
 ## File Structure
 ```
-freee_to_probase/
+csv_to_site/
 ├── src/                   # Main source code
 │   ├── types.ts           # Type definitions
 │   ├── config.ts          # .env loader
@@ -96,7 +96,7 @@ npx playwright install chromium
 ```
 USER_ID=your_user_id
 USER_PASSWORD=your_password
-START_URL=https://probase.example.com
+START_URL=https://site.example.com
 CSV_FILENAME=data/workloads_detail_202510.csv  # Note: include data/ prefix
 ```
 
@@ -132,7 +132,7 @@ npm start
 ## Test Results (2025-10-11)
 
 ### ✅ End-to-End Test PASSED
-Successfully tested with real PROBASE site and CSV data:
+Successfully tested with real site and CSV data:
 - **Login**: ✅ Working
 - **Navigation**: ✅ Found and opened Oct 2025 report
 - **Edit Mode**: ✅ Activated successfully
@@ -167,11 +167,11 @@ Successfully tested with real PROBASE site and CSV data:
 - Better error messages for login failures
 - Screenshot on errors
 - Support for multiple CSV files batch processing
-- Validation of PROBASE form constraints
+- Validation of site form constraints
 
 ## Data Flow Example
 
-### Input CSV (freee)
+### Input CSV
 ```
 工数登録日,プロジェクト,工数実績(分)
 2025年10月01日,Project A,120
@@ -179,7 +179,7 @@ Successfully tested with real PROBASE site and CSV data:
 2025年10月02日,Project A,240
 ```
 
-### Converted (PROBASE format)
+### Converted (Site format)
 ```
 日付: 2025年10月01日, 出勤: 09:00, 退勤: 11:00, 休憩: 01:00, 業務内容: Project A
 日付: 2025年10月01日, 出勤: 11:00, 退勤: 14:00, 休憩: 00:00, 業務内容: Project B
@@ -189,5 +189,5 @@ Successfully tested with real PROBASE site and CSV data:
 ## Notes
 - Browser stays open for manual review - this is by design (requirement: DO NOT SUBMIT)
 - Headless mode available by changing `automation.initialize(true)`
-- CSV must follow freee export format exactly
+- CSV must follow export format exactly
 - Date sorting is automatic
