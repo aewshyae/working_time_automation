@@ -6,7 +6,9 @@
       "Bash(npm install:*)",
       "WebFetch(domain:probase.work)",
       "Bash(npm start)",
-      "Bash(npx tsx:*)"
+      "Bash(npx tsx:*)",
+      "Bash(tree:*)",
+      "Read(//private/tmp/**)"
     ],
     "deny": [],
     "ask": []

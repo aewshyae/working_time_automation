@@ -4,6 +4,8 @@ dist/
 *.log
 .DS_Store
 
+# Data files
 data/
 
+# Debug and test output
 tmp/

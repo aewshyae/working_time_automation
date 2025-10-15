@@ -58,19 +58,31 @@ Automated tool to convert freee work time CSV exports into PROBASE monthly repor
 ## File Structure
 ```
 freee_to_probase/
-├── src/
+├── src/                   # Main source code
 │   ├── types.ts           # Type definitions
 │   ├── config.ts          # .env loader
 │   ├── csvParser.ts       # CSV parsing
 │   ├── converter.ts       # Data conversion logic
 │   ├── automation.ts      # Browser automation
 │   └── index.ts           # Main entry point
+├── test/                  # Test scripts
+│   ├── test-login.ts      # Login flow test
+│   ├── test-report-page.ts # Report navigation test
+│   └── test-edit-page.ts  # Form editing test
+├── tmp/                   # Debug & temp files (not in git)
+│   ├── *.html             # Page HTML dumps
+│   ├── debug-rows.ts      # Row debugging script
+│   ├── extract-selectors.ts # Selector extraction script
+│   └── inspect.ts         # Page inspection script
+├── data/                  # Input CSV files (not in git)
+│   └── workloads_detail_*.csv
 ├── .env                   # Environment variables (not in git)
-├── workloads_detail_*.csv # Input CSV files
+├── .gitignore
 ├── package.json
 ├── tsconfig.json
+├── README.md
 ├── AGENT.md               # Requirements doc
-└── context.md             # This file
+└── CONTEXT.md             # This file
 
 ## Usage
 
@@ -85,7 +97,7 @@ npx playwright install chromium
 USER_ID=your_user_id
 USER_PASSWORD=your_password
 START_URL=https://probase.example.com
-CSV_FILENAME=workloads_detail_202510.csv
+CSV_FILENAME=data/workloads_detail_202510.csv  # Note: include data/ prefix
 ```
 
 ### Run
